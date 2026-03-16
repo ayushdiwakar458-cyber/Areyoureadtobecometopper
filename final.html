@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Class10 Maths Notes | Where Every Student is a Winner</title>
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+
+html{scroll-behavior:smooth}
+
+body{
+background:#f4f7fb;
+line-height:1.6;
+transition:.3s
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto
+}
+
+/* NAVBAR */
+
+header{
+background:#0d2a5e;
+color:white;
+position:sticky;
+top:0;
+z-index:1000
+}
+
+.nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 0
+}
+
+.nav ul{
+display:flex;
+list-style:none
+}
+
+.nav li{margin-left:20px}
+
+.nav a{
+color:white;
+text-decoration:none;
+font-weight:bold
+}
+
+.dark-btn{
+background:white;
+border:none;
+padding:6px 10px;
+border-radius:5px;
+cursor:pointer
+}
+
+/* HERO */
+
+.hero{
+background:#2f5cff;
+color:white;
+text-align:center;
+padding:80px 20px
+}
+
+.hero h1{font-size:40px}
+
+/* SEARCH */
+
+.search{
+background:white;
+padding:40px 20px;
+text-align:center
+}
+
+.search input{
+padding:12px;
+width:60%;
+max-width:400px;
+border:1px solid #ccc;
+border-radius:5px
+}
+
+.suggestions{
+max-width:400px;
+margin:auto;
+background:white;
+border:1px solid #ccc;
+text-align:left
+}
+
+.suggestions div{
+padding:8px;
+cursor:pointer
+}
+
+.suggestions div:hover{
+background:#eee
+}
+
+/* NOTES */
+
+.notes{
+background:#eef1ff;
+padding:60px 20px
+}
+
+.notes-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+margin-top:20px
+}
+
+.note{
+background:white;
+padding:15px;
+border-radius:8px;
+box-shadow:0 2px 10px rgba(0,0,0,.1)
+}
+
+.note button{
+margin-top:10px;
+margin-right:5px;
+background:#2f5cff;
+color:white;
+border:none;
+padding:6px 12px;
+border-radius:5px;
+cursor:pointer
+}
+
+/* PDF VIEWER */
+
+.viewer{
+padding:40px 20px;
+text-align:center
+}
+
+iframe{
+width:90%;
+height:500px;
+border:1px solid #ccc
+}
+
+/* TIPS */
+
+.tips{
+padding:60px 20px;
+text-align:center
+}
+
+/* FAQ */
+
+.faq{
+padding:60px 20px;
+background:#eef1ff
+}
+
+.faq-item{margin-top:15px}
+
+.faq-item h4{
+background:#2f5cff;
+color:white;
+padding:10px;
+cursor:pointer
+}
+
+.faq-item p{
+display:none;
+padding:10px;
+background:white
+}
+
+/* FOOTER */
+
+footer{
+background:#0d2a5e;
+color:white;
+padding:40px 20px
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:30px
+}
+
+.copyright{
+text-align:center;
+margin-top:20px
+}
+
+/* DARK MODE */
+
+.dark{
+background:#121212;
+color:white
+}
+
+.dark .note{background:#1e1e1e}
+
+.dark .notes,
+.dark .faq{background:#1a1a1a}
+
+.dark .search{background:#1e1e1e}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="container nav">
+
+<h2>Class10Maths</h2>
+
+<ul>
+
+<li><a href="#home">Home</a></li>
+<li><a href="#notes">Chapters</a></li>
+<li><a href="#viewer">PDF Viewer</a></li>
+<li><a href="#tips">Study Tips</a></li>
+<li><a href="#faq">FAQ</a></li>
+
+</ul>
+
+<button class="dark-btn" onclick="darkMode()">🌙</button>
+
+</div>
+
+</header>
+
+<section class="hero" id="home">
+
+<h1>Class 10 Maths Notes</h1>
+<p>Free chapter-wise CBSE Maths notes and formulas.</p>
+
+</section>
+
+<section class="search">
+
+<h2>Search Maths Chapter</h2>
+
+<input type="text" id="searchInput" placeholder="Search chapter">
+
+<div class="suggestions" id="suggestions"></div>
+
+</section>
+
+<section class="notes" id="notes">
+
+<div class="container">
+
+<h2>Maths Chapters</h2>
+
+<div class="notes-grid" id="notesList"></div>
+
+</div>
+
+</section>
+
+<section class="viewer" id="viewer">
+
+<h2>PDF Viewer</h2>
+
+<iframe id="pdfFrame"></iframe>
+
+</section>
+
+<section class="tips" id="tips">
+
+<h2>Maths Study Tips</h2>
+
+<p>Tips to score higher in Class 10 Maths:</p>
+
+<ul>
+
+<li>Practice maths problems daily.</li>
+<li>Revise formulas every week.</li>
+<li>Understand concepts instead of memorizing.</li>
+<li>Solve previous year question papers.</li>
+
+</ul>
+
+</section>
+
+<section class="faq" id="faq">
+
+<h2>Maths FAQ</h2>
+
+<div class="faq-item">
+
+<h4 onclick="toggleFAQ(this)">Is Maths difficult in Class 10?</h4>
+<p>No. With regular practice, Maths becomes easy.</p>
+
+</div>
+
+<div class="faq-item">
+
+<h4 onclick="toggleFAQ(this)">How can I score 95+ in Maths?</h4>
+<p>Practice daily, revise formulas, and solve sample papers.</p>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="container footer-grid">
+
+<div>
+<h3>Class10Maths</h3>
+<p>Where Every Student is a Winner.</p>
+</div>
+
+<div>
+<h4>Maths Chapters</h4>
+<p>Real Numbers</p>
+<p>Quadratic Equations</p>
+<p>Triangles</p>
+<p>Statistics</p>
+</div>
+
+<div>
+<h4>Resources</h4>
+<p>Chapter Notes</p>
+<p>Formula Sheets</p>
+<p>Practice Questions</p>
+</div>
+
+</div>
+
+<p class="copyright">© 2026 Class10Maths</p>
+
+</footer>
+
+<script>
+
+const notes = [
+
+{name:"Real Numbers",file:"real-numbers.pdf"},
+{name:"Polynomials",file:"polynomials.pdf"},
+{name:"Pair of Linear Equations",file:"linear-equations.pdf"},
+{name:"Quadratic Equations",file:"quadratic-equations.pdf"},
+{name:"Arithmetic Progressions",file:"arithmetic-progressions.pdf"},
+{name:"Triangles",file:"triangles.pdf"},
+{name:"Coordinate Geometry",file:"coordinate-geometry.pdf"},
+{name:"Trigonometry",file:"trigonometry.pdf"},
+{name:"Surface Areas and Volumes",file:"surface-areas.pdf"},
+{name:"Statistics",file:"statistics.pdf"}
+
+];
+
+const list = document.getElementById("notesList");
+
+notes.forEach(n=>{
+
+list.innerHTML += `
+<div class="note">
+
+<b>${n.name}</b><br>
+
+<button onclick="viewPDF('${n.file}')">View</button>
+
+<a href="${n.file}" download>
+<button>Download</button>
+</a>
+
+</div>
+`
+
+});
+
+function viewPDF(file){
+
+document.getElementById("pdfFrame").src=file
+
+window.location="#viewer"
+
+}
+
+function darkMode(){
+
+document.body.classList.toggle("dark")
+
+}
+
+function toggleFAQ(el){
+
+let p=el.nextElementSibling
+
+p.style.display=p.style.display=="block"?"none":"block"
+
+}
+
+const searchInput=document.getElementById("searchInput")
+const suggestions=document.getElementById("suggestions")
+
+searchInput.addEventListener("input",function(){
+
+let val=this.value.toLowerCase()
+
+suggestions.innerHTML=""
+
+notes.forEach(n=>{
+
+if(n.name.toLowerCase().includes(val)){
+
+suggestions.innerHTML+=`<div onclick="viewPDF('${n.file}')">${n.name}</div>`
+
+}
+
+})
+
+})
+
+</script>
+
+</body>
+</html>
